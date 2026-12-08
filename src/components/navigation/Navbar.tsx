@@ -72,19 +72,19 @@ export function Navbar() {
         className="mx-auto flex h-16 w-full max-w-content items-center justify-between gap-6 px-5 sm:px-8 lg:h-[72px]"
       >
         {/* Clickable Logo with required width & height */}
-        <div data-nav-item>
+         <div data-nav-item className="shrink-0">
           <Link
             href="/"
             aria-label="Waqar Ali Software Engineer — Home"
-            className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+            className="inline-flex items-center rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
           >
             <Image
               src="/assets/logo/Waqar-Ali-Software-Engineer-Logo.png"
               alt="Waqar Ali Software Engineer Logo"
-              width={40}
-              height={40}
+              width={200}
+              height={56}
               priority
-              className="size-10 object-contain"
+              className="h-11 w-auto object-contain sm:h-12 lg:h-14"
             />
           </Link>
         </div>
