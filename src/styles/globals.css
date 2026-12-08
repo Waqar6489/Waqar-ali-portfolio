@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  :focus-visible {
+    outline: 3px solid #2364A0;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
+    }
+  }
+}
+
+@layer components {
+
+  /* Fluid type scale from the spec */
+  .text-hero {
+    font-size: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .text-section {
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+
+  .text-sub {
+    font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
+    line-height: 1.4;
+  }
+
+  .text-label {
+    font-size: .75rem;
+    letter-spacing: .12em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .section-y {
+    @apply py-16 md:py-24;
+  }
+}
+
+/* Tiptap editing surface */
+.rich-editor .ProseMirror {
+  min-height: 22rem;
+  padding: 1rem 1.25rem;
+  outline: none;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.rich-editor .ProseMirror:focus-visible {
+  outline: 3px solid #2364A0;
+  outline-offset: -3px;
+}
+
+.rich-editor h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 1.5rem 0 .5rem;
+  color: #063A5D;
+}
+
+.rich-editor h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 1.4rem 0 .5rem;
+  color: #063A5D;
+}
+
+.rich-editor h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 1.2rem 0 .4rem;
+  color: #063A5D;
+}
+
+.rich-editor h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 1rem 0 .4rem;
+  color: #063A5D;
+}
+
+.rich-editor p {
+  margin: .75rem 0;
+}
+
+.rich-editor ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.rich-editor ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.rich-editor blockquote {
+  border-left: 4px solid #FE9237;
+  background: #F4F5F7;
+  padding: .5rem 1rem;
+  font-style: italic;
+}
+
+.rich-editor pre {
+  background: #042a44;
+  color: #fff;
+  padding: 1rem;
+  border-radius: .75rem;
+  overflow-x: auto;
+}
+
+.rich-editor code {
+  background: #F4F5F7;
+  padding: .1rem .35rem;
+  border-radius: .25rem;
+}
+
+.rich-editor pre code {
+  background: none;
+  padding: 0;
+}
+
+.rich-editor hr {
+  margin: 1.5rem 0;
+  border-color: rgba(6, 58, 93, .2);
+}
+
+.rich-editor img {
+  max-width: 100%;
+  border-radius: .75rem;
+  margin: 1rem 0;
+}
+
+.rich-editor a {
+  color: #2364A0;
+  text-decoration: underline;
+}
+
+.rich-editor aside[data-callout] {
+  border: 1px solid rgba(6, 58, 93, .15);
+  border-left: 4px solid #FE9237;
+  border-radius: .75rem;
+  padding: .25rem 1rem;
+  margin: 1rem 0;
+  background: #fff;
+}
+
+.rich-editor aside[data-callout]::before {
+  content: attr(data-callout);
+  display: block;
+  margin-top: .5rem;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #D96F12;
+}
+
+/* ---- Motion: initial hidden states. Applied ONLY when JS is running and motion is allowed (class added by an
+   inline script in <head>, removed on reduced motion or if GSAP fails to start within 4s). Opacity/clip-path only,
+   so animations never change layout. ---- */
+html.motion-ok :is([data-motion="reveal"], [data-motion-item], [data-word], [data-timeline-step], [data-nav-item]) {
+  opacity: 0;
+}
+
+html.motion-ok [data-hero]:not([data-hero="image"]) {
+  opacity: 0;
+}
+
+html.motion-ok :is([data-motion="mask"], [data-hero="image"]) {
+  clip-path: inset(0% 100% 0% 0%);
+}
+
+html.motion-ok [data-timeline-line] {
+  opacity: 0;
+}
+
+@keyframes testimonial-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.testimonial-fade {
+  animation: testimonial-in 0.45s ease-out;
+}
