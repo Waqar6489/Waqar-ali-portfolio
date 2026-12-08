@@ -81,8 +81,8 @@ export function Navbar() {
             <Image
               src="/assets/logo/Waqar-Ali-Software-Engineer-Logo.png"
               alt="Waqar Ali Software Engineer Logo"
-              width={200}
-              height={56}
+              width={250}
+              height={80}
               priority
               className="h-11 w-auto object-contain sm:h-12 lg:h-14"
             />
