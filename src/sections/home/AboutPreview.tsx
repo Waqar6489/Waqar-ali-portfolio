@@ -1,6 +1,6 @@
 import { Laptop, CheckCircle2 } from "lucide-react";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { ButtonLink } from "@/components/ui/Button";
 import { Em } from "@/components/shared/SectionHeading";
 
 const points = ["Problem-solving mindset", "Practical, maintainable solutions", "Continuous learning"];
@@ -13,7 +13,7 @@ export function AboutPreview() {
         <div aria-hidden className="relative">
           <div className="absolute -left-4 -top-4 size-40 rounded-3xl bg-orange/90" />
           <div data-motion="mask" className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-brand-blue">
-            <Laptop className="size-24 text-white/30" />
+            <Image src="/assets/images/WaqarAli.webp" alt="Waqar Ali Software engineer" className="size-full object-cover" />
             <div className="absolute inset-x-0 bottom-0 h-1 bg-brand-gradient" />
           </div>
         </div>
@@ -34,7 +34,7 @@ export function AboutPreview() {
               </li>
             ))}
           </ul>
-          <div data-motion="reveal" data-delay="0.2" className="mt-8"><ButtonLink href="/about" variant="secondary">More About Me</ButtonLink></div>
+          
         </div>
       </Container>
     </section>

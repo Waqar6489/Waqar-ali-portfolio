@@ -35,7 +35,7 @@ export function Hero({ available }: { available: boolean }) {
           <div aria-hidden className="absolute -top-2 right-10 h-1 w-24 rounded bg-brand-gradient" />
           {/* Real portrait supplied by the owner. A transparent PNG cut-out would blend into the navy shape better. */}
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-white shadow-card">
-            <Image data-hero="image" src="/assets/images/WaqarAli.webp" alt="Portrait of Waqar Ali" fill priority
+            <Image data-hero="image" src="/assets/images/WaqarAli.webp" alt="Waqar Ali Software Engineer" fill priority
                    sizes="(min-width:1024px) 40vw, 90vw" className="object-cover object-top" />
           </div>
           <div data-hero="card" className="absolute -bottom-5 left-2 flex items-center gap-3 rounded-2xl bg-white/90 px-5 py-4 shadow-card backdrop-blur sm:-left-6">

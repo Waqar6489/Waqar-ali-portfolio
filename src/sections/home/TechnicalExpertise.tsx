@@ -1,14 +1,15 @@
-import { Monitor, Server, ShoppingCart, Database, Wrench } from "lucide-react";
+import { Monitor, Server, ShoppingCart, Database, Rocket, LayoutTemplate} from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Em, SectionHeading } from "@/components/shared/SectionHeading";
 
 // Listed as skill categories only: no percentages or progress bars.
 const groups = [
   { icon: Monitor, title: "Frontend", skills: ["HTML", "CSS", "JavaScript", "React", "Next.js", "TypeScript", "Tailwind CSS"] },
-  { icon: Server, title: "Backend", skills: ["Python", "Django", "Flask", "REST APIs"] },
-  { icon: ShoppingCart, title: "CMS & E-commerce", skills: ["WordPress", "WooCommerce", "Elementor"] },
-  { icon: Database, title: "Database", skills: ["MySQL", "PostgreSQL", "Supabase"] },
-  { icon: Wrench, title: "Tools", skills: ["Git", "GitHub", "VS Code", "Figma"] },
+  { icon: Server, title: "Backend", skills: ["Python", "Django", "Flask","FastAPI","Next.js", "REST APIs"] },
+  { icon: LayoutTemplate, title: "CMS", skills: ["WordPress","Elementor", "Divi","Gutenberg","Custom plugin"] },
+  {icon: ShoppingCart, title: "E-commerce", skills: ["WooCommerce", "Shopify", "Elementor"] },
+  { icon: Database, title: "Database", skills: ["MySQL", "PostgreSQL","Oracle Apex","MongoDB" ,"Supabase"] },
+  { icon: Rocket, title: "Tools & Development", skills: ["Git", "GitHub", "VS Code", "Hostinger","Vercel","Cloudflare","Pythonanywhere"] },
 ];
 
 export function TechnicalExpertise() {

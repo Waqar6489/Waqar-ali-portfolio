@@ -5,9 +5,11 @@ import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { EmptyState, Em, SectionHeading } from "@/components/shared/SectionHeading";
 import { CertificateGallery } from "@/components/shared/CertificateGallery";
 import { TechnicalExpertise } from "@/sections/home/TechnicalExpertise";
+import { ProcessTimeline } from "@/sections/home/ProcessTimeline";
 import { ContactCta } from "@/sections/home/ContactCta";
 import { education, background, philosophy, interests } from "@/config/about";
 import { getCertificates } from "@/lib/data/public";
+import { AboutPreview } from "@/sections/home/AboutPreview";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const revalidate = 600;
@@ -23,13 +25,7 @@ export default async function AboutPage() {
         description="I build functional, user-friendly and business-oriented digital solutions." />
 
       <section aria-labelledby="intro-title" className="section-y">
-        <Container className="grid gap-10 lg:grid-cols-12">
-          <h2 id="intro-title" className="text-section text-navy lg:col-span-5">Turning requirements into practical software.</h2>
-          <div className="space-y-5 text-lg text-ink/90 lg:col-span-7">
-            <p>I&apos;m a Software Engineering graduate focused on building functional, user-friendly and business-oriented digital solutions. I enjoy solving technical problems, developing web applications and transforming business requirements into practical software.</p>
-            <p>My work spans Python (Django and Flask), React, Next.js and TypeScript, REST APIs, and WordPress and WooCommerce development with database integration.</p>
-          </div>
-        </Container>
+        <AboutPreview />
       </section>
 
       <section aria-labelledby="edu-title" className="section-y bg-surface">
@@ -46,8 +42,9 @@ export default async function AboutPage() {
       </section>
 
       <TechnicalExpertise />
+      <ProcessTimeline />
 
-      <section aria-labelledby="work-title" className="section-y">
+      {/* <section aria-labelledby="work-title" className="section-y">
         <Container>
           <SectionHeading id="work-title" eyebrow="Work & internship background" title="Where I have applied my skills."
             description="Internship experience and project work are listed separately and labelled honestly." />
@@ -60,7 +57,7 @@ export default async function AboutPage() {
             ))}
           </ol>
         </Container>
-      </section>
+      </section> */}
 
       <section aria-labelledby="phil-title" className="section-y bg-surface">
         <Container>
@@ -70,13 +67,6 @@ export default async function AboutPage() {
               <li key={p.title} className="rounded-2xl border-l-4 border-orange bg-white p-6 shadow-card"><h3 className="font-bold text-navy">{p.title}</h3><p className="mt-2 text-muted">{p.text}</p></li>
             ))}
           </ul>
-        </Container>
-      </section>
-
-      <section aria-labelledby="int-title" className="section-y">
-        <Container>
-          <SectionHeading id="int-title" eyebrow="Professional interests" title="What keeps me curious." />
-          <ul className="mt-8 flex flex-wrap gap-3">{interests.map((i) => <li key={i} className="rounded-full bg-surface px-5 py-2 font-medium text-navy">{i}</li>)}</ul>
         </Container>
       </section>
 

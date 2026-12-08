@@ -3,7 +3,6 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { siteConfig } from "@/config/site";
 import { Hero } from "@/sections/home/Hero";
 import { CredibilityStrip } from "@/sections/home/CredibilityStrip";
-import { AboutPreview } from "@/sections/home/AboutPreview";
 import { TechnicalExpertise } from "@/sections/home/TechnicalExpertise";
 import { FeaturedProjects } from "@/sections/home/FeaturedProjects";
 import { CaseStudiesPreview } from "@/sections/home/CaseStudiesPreview";
@@ -32,7 +31,6 @@ export default async function HomePage() {
       }} />
       <Hero available={profile?.available_for_work ?? false} />
       <CredibilityStrip />
-      <AboutPreview />
       <TechnicalExpertise />
       <FeaturedProjects />
       <CaseStudiesPreview />

@@ -479,7 +479,7 @@ function StepIllustration({ step }: { step: Step }) {
 export function ProcessTimeline() {
   const [activeIndex, setActiveIndex] = useState<number>(3);
 
-const currentStep: Step = steps[activeIndex] ?? steps[0]!;
+  const currentStep: Step = steps[activeIndex] ?? steps[0]!;
   const selectStep = (index: number) => {
     setActiveIndex(index);
   };
@@ -554,13 +554,12 @@ const currentStep: Step = steps[activeIndex] ?? steps[0]!;
                     aria-label={`Select step ${step.num}: ${step.title}`}
                     aria-pressed={isActive}
                     title={`${step.num} - ${step.title}`}
-                    className={`group relative h-2 rounded-full outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[#FE9237] focus-visible:ring-offset-4 focus-visible:ring-offset-[#061F3B] ${
-                      isActive
+                    className={`group relative h-2 rounded-full outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[#FE9237] focus-visible:ring-offset-4 focus-visible:ring-offset-[#061F3B] ${isActive
                         ? "bg-[#FE9237] shadow-[0_0_14px_rgba(254,146,55,0.65)]"
                         : isCompleted
                           ? "bg-[#FE9237]/60"
                           : "bg-white/15 hover:bg-white/35"
-                    }`}
+                      }`}
                   >
                     <span className="sr-only">
                       {step.title}
@@ -600,11 +599,10 @@ const currentStep: Step = steps[activeIndex] ?? steps[0]!;
               return (
                 <div
                   key={step.num}
-                  className={`overflow-hidden rounded-xl border transition-all duration-300 ${
-                    isOpen
+                  className={`overflow-hidden rounded-xl border transition-all duration-300 ${isOpen
                       ? "border-[#FE9237]/50 bg-[#0D2C42] shadow-[0_0_25px_rgba(254,146,55,0.10)]"
                       : "border-white/10 bg-white/[0.025] hover:border-white/25 hover:bg-white/[0.04]"
-                  }`}
+                    }`}
                 >
                   {/* Accordion trigger */}
                   <button
@@ -616,17 +614,15 @@ const currentStep: Step = steps[activeIndex] ?? steps[0]!;
                   >
                     <div className="flex min-w-0 items-center gap-4 sm:gap-5">
                       <span
-                        className={`shrink-0 font-mono text-sm font-bold transition-colors sm:text-base ${
-                          isOpen ? "text-[#FE9237]" : "text-white/35"
-                        }`}
+                        className={`shrink-0 font-mono text-sm font-bold transition-colors sm:text-base ${isOpen ? "text-[#FE9237]" : "text-white/35"
+                          }`}
                       >
                         {step.num}
                       </span>
 
                       <span
-                        className={`text-base font-semibold transition-colors sm:text-lg ${
-                          isOpen ? "text-white" : "text-white/70"
-                        }`}
+                        className={`text-base font-semibold transition-colors sm:text-lg ${isOpen ? "text-white" : "text-white/70"
+                          }`}
                       >
                         {step.title}
                       </span>
@@ -634,11 +630,10 @@ const currentStep: Step = steps[activeIndex] ?? steps[0]!;
 
                     <ChevronDown
                       aria-hidden="true"
-                      className={`size-5 shrink-0 transition-all duration-300 ${
-                        isOpen
+                      className={`size-5 shrink-0 transition-all duration-300 ${isOpen
                           ? "rotate-180 text-[#FE9237]"
                           : "text-white/40"
-                      }`}
+                        }`}
                     />
                   </button>
 
